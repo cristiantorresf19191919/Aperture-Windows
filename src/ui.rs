@@ -13,9 +13,9 @@ use std::{
     sync::mpsc,
     time::{Duration, Instant},
 };
-const BG: Color32 = Color32::from_rgb(13, 15, 20);
-const SURFACE: Color32 = Color32::from_rgb(23, 26, 34);
-const ACCENT: Color32 = Color32::from_rgb(164, 144, 255);
+const BG: Color32 = crate::design::CANVAS;
+const SURFACE: Color32 = crate::design::SURFACE;
+const ACCENT: Color32 = Color32::from_rgb(0, 210, 255);
 const MUTED: Color32 = Color32::from_rgb(153, 161, 178);
 #[derive(PartialEq)]
 enum Page {
@@ -70,6 +70,8 @@ impl Studio {
         style.spacing.item_spacing = Vec2::new(10., 10.);
         style.spacing.button_padding = Vec2::new(12., 8.);
         cc.egui_ctx.set_style(style);
+        crate::design::configure(&cc.egui_ctx, ACCENT, true);
+        crate::design::chrome(cc, true);
         let path = config_dir().join("settings.json");
         let mut prefs: Preferences = std::fs::read(path)
             .ok()
@@ -832,10 +834,10 @@ impl eframe::App for Studio {
                 Some("Finish the recording before closing so its segment can be saved.".into());
         }
         egui::TopBottomPanel::top("top")
-            .frame(egui::Frame::new().fill(SURFACE).inner_margin(16))
+            .frame(crate::design::glass().inner_margin(16))
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new("Aperture").size(24.).strong().color(ACCENT));
+                    crate::design::brand(ui, "Aperture", "RECORD · EDIT · CREATE", ACCENT);
                     ui.add_space(24.);
                     for (page, title) in [
                         (Page::Studio, "Studio"),
@@ -843,7 +845,9 @@ impl eframe::App for Studio {
                         (Page::Downloads, "Downloads"),
                         (Page::Settings, "Settings"),
                     ] {
-                        ui.selectable_value(&mut self.page, page, title);
+                        if crate::design::tab(ui, title, self.page == page, ACCENT).clicked() {
+                            self.page = page;
+                        }
                     }
                 });
             });

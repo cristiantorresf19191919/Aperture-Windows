@@ -81,6 +81,7 @@ dependencies = [
  "eframe",
  "hound",
  "image",
+ "raw-window-handle",
  "serde",
  "serde_json",
  "url",
