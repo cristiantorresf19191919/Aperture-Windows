@@ -534,6 +534,7 @@ impl Studio {
         }
     }
     fn inspector(&mut self, ui: &mut egui::Ui) {
+        ui.spacing_mut().slider_width = (ui.available_width() - 180.).clamp(60., 260.);
         ui.heading("Inspector");
         let Some(id) = self.selected else {
             ui.label("Select a timeline clip");
