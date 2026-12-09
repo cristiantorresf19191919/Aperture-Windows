@@ -6,6 +6,7 @@ fn main() -> eframe::Result {
         "Aperture",
         eframe::NativeOptions {
             viewport: eframe::egui::ViewportBuilder::default()
+                .with_icon(crate::design::icon())
                 .with_inner_size([1280., 820.])
                 .with_min_inner_size([1000., 680.]),
             ..Default::default()
